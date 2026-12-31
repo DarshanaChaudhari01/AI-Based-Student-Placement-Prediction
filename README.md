@@ -271,28 +271,22 @@ All modules were tested successfully, and the outputs matched the expected resul
 ## 📸 Project Screenshots
 
 ### 🏠 Home Dashboard
-
-!\[Home Dashboard](screenshots/home-dashboard.png)
+![Home Dashboard](screenshots/home-dashboard.png)
 
 ### 📋 Assessment Form
-
-!\[Assessment Form](screenshots/assessment-form.png)
+![Assessment Form](screenshots/assessment-form.png)
 
 ### 📈 Placement Prediction
-
-!\[Placement Prediction](screenshots/placement-prediction.png)
+![Placement Prediction](screenshots/placement-prediction.png)
 
 ### 🎯 Career Recommendation
-
-!\[Career Recommendation](screenshots/career-recommendation.png)
+![Career Recommendation](screenshots/career-recommendation.png)
 
 ### 📊 Skill Gap Analysis
-
-!\[Skill Gap Analysis](screenshots/skill-gap-analysis.png)
+![Skill Gap Analysis](screenshots/skill-gap-analysis.png)
 
 ### 🕒 Prediction History
-
-!\[Prediction History](screenshots/prediction-history.png)
+![Prediction History](screenshots/prediction-history.png)
 
 
 
