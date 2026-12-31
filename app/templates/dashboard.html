@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CareerAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <button id="sidebar-toggle" class="sidebar-toggle">
+            ❮❮
+        </button>
+
+        <h1 class="sidebar-title">🎓 CareerAI</h1>
+
+        <p class="sidebar-subtitle">
+            Placement Predictor
+        </p>
+
+        <hr class="sidebar-divider">
+
+        <div class="sidebar-nav">
+            <a href="/">
+                <button class="active-btn">
+                    <span class="icon">🏠</span>
+                    <span class="text">Dashboard</span>
+                </button>
+            </a>
+
+            <a href="/assessment">
+                <button>
+                    <span class="icon">📋</span>
+                    <span class="text">Student Assessment</span>
+                </button>
+            </a>
+
+            <a href="/prediction">
+                <button>
+                    <span class="icon">📈</span>
+                    <span class="text">Prediction Result</span>
+                </button>
+            </a>
+
+            <a href="/career">
+                <button>
+                    <span class="icon">🎯</span>
+                    <span class="text">Career Recommendation</span>
+                </button>
+            </a>
+
+            <a href="/skills">
+                <button>
+                    <span class="icon">📊</span>
+                    <span class="text">Skill Analysis</span>
+                </button>
+            </a>
+
+            <a href="/history">
+                <button>
+                    <span class="icon">🕒</span>
+                    <span class="text">Prediction History</span>
+                </button>
+            </a>
+
+        </div>
+
+        <div class="sidebar-banner">
+
+            <img
+                src="{{ url_for('static', filename='images/ai-guidance.png') }}"
+                alt="AI Powered Guidance">
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="content">
+
+        <!-- Hero -->
+
+        <section class="hero">
+
+            <h1>
+                🎓 
+                AI-Based Student Placement &
+                Career Recommendation System
+            </h1>
+
+            <p>
+                Predict your placement potential and
+                discover your ideal career path
+            </p>
+
+        </section>
+
+        <!-- Profile -->
+
+{% if prediction_data and career_data %}
+
+        <section class="card">
+
+    <h2>👤 Student Profile Summary</h2>
+
+    <div class="profile-row">
+
+        <div class="profile-box">
+            <span>Name</span>
+            <h3>{{ prediction_data.student_name }}</h3>
+        </div>
+
+        <div class="profile-box">
+            <span>Branch</span>
+            <h3>{{ prediction_data.branch }}</h3>
+        </div>
+
+        <div class="profile-box">
+            <span>College Tier</span>
+            <h3>{{ prediction_data.college_tier }}</h3>
+        </div>
+
+        <div class="profile-box">
+            <span>CGPA</span>
+            <h3>{{ prediction_data.cgpa }}</h3>
+        </div>
+
+        <div class="profile-box">
+            <span>Backlogs</span>
+            <h3>{{ prediction_data.backlogs }}</h3>
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- Placement + Insights -->
+
+<!-- Placement + Insights -->
+
+<section class="dashboard-content">
+
+    <!-- Placement Card -->
+
+    <div class="placement-card">
+
+        <h2>📈 Placement Prediction Result</h2>
+
+        <div class="placement-layout">
+
+            <div class="probability-ring-wrapper">
+
+                <div class="probability-ring"
+                    style="--percentage: {{ prediction_data.placement_probability }};">
+
+                    <div class="probability-ring-inner">
+
+                        <h2>
+                            {{ prediction_data.placement_probability }}%
+                        </h2>
+
+                        <span class="probability-label">
+                            Placement Probability
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="placement-info">
+
+                {% if prediction_data.placement_probability >= 75 %}
+                <p class="placement-level high">
+                    High Placement Potential
+                </p>
+                {% elif prediction_data.placement_probability >= 50 %}
+                <p class="placement-level medium">
+                    Medium Placement Potential
+                </p>
+                {% else %}
+                <p class="placement-level low">
+                    Low Placement Potential
+                </p>
+                {% endif %}
+
+                {% if prediction_data.placement_status == "Placed" %}
+                <p class="placement-status placed-status">
+                    ✅ Placed
+                </p>
+                {% else %}
+                <p class="placement-status not-placed-status">
+                    ❌ Not Placed
+                </p>
+                {% endif %}
+
+                <div class="placement-message-card
+                    {% if prediction_data.placement_probability >= 75 %}
+                        high-message
+                    {% elif prediction_data.placement_probability >= 50 %}
+                        medium-message
+                    {% else %}
+                        low-message
+                    {% endif %}">
+
+                    {% if prediction_data.placement_probability >= 75 %}
+                        ✅ Excellent! You have a high probability of getting placed.
+                    {% elif prediction_data.placement_probability >= 50 %}
+                        👍 You have a moderate chance of getting placed.
+                    {% else %}
+                        ❗ Focus on improving your skills and experience.
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Quick Insights Card -->
+
+    <div class="insight-card">
+
+        <h2>💡 Quick Insights</h2>
+
+        <div class="insight-item">
+            <span>Technical Skills</span>
+            <strong>{{ prediction_data.technical_skill_score|round(1) }}/10</strong>
+        </div>
+
+        <div class="insight-item">
+            <span>Experience Score</span>
+            <strong>{{ "%.1f"|format(prediction_data.experience_score) }}</strong>
+        </div>
+
+        <div class="insight-item">
+            <span>Communication</span>
+            <strong>{{ prediction_data.communication_skills|round(1) }}/10</strong>
+        </div>
+
+        <div class="insight-item">
+            <span>Aptitude Score</span>
+            <strong>{{ prediction_data.aptitude_score|round(1) }}/10</strong>
+        </div>
+
+    </div>
+
+</section>
+        
+        <!-- Career Recommendation -->
+
+<section class="dashboard-content">
+
+    <div class="career-card">
+
+        <h2>🎯 Career Recommendation</h2>
+
+        <div class="career-layout">
+
+            <div class="recommended-career">
+
+                <h5><strong>Recommended Career</strong></h5>
+
+                <h3>{{ career_data.recommended_career }}</h3>
+
+                <div class="career-stars">
+
+                    {% for i in range(career_data.get('star_rating', 0)) %}
+                        <span class="star filled">★</span>
+                    {% endfor %}
+
+                    {% for i in range(5 - career_data.get('star_rating', 0)) %}
+                        <span class="star">☆</span>
+                    {% endfor %}
+
+                </div>
+
+                <div class="career-score">
+                    {{ career_data.career_suitability_score }}/10
+                </div>
+
+                <p class="career-match">
+                    ✅ High Match
+                </p>
+
+            </div>
+
+            <div class="alternative-careers">
+
+                <h4>Alternative Career Paths</h4>
+
+                {% for career, score in career_data.sorted_careers[1:] %}
+                <div class="alt-item">
+                    {{ career }}
+                    <strong>{{ "%.2f"|format(score) }}/10</strong>
+                </div>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div>
+
+        <div class="strength-card">
+
+            <h2>👍 Strengths</h2>
+
+            <ul>
+
+                {% for strength in prediction_data.strengths %}
+                    <li>{{ strength }}</li>
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <div class="improve-card">
+
+            <h2>⚠ Areas To Improve</h2>
+
+            <ul>
+
+                {% for improvement in prediction_data.improvements %}
+                    <li>{{ improvement }}</li>
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+            <!-- Bottom CTA -->
+
+<section class="cta-section">
+
+    <div class="cta-content">
+
+        <div>
+
+            <h2>
+                Ready to get your personalized career assessment?
+            </h2>
+
+            <p>
+                Take a comprehensive assessment to get
+                more accurate recommendations.
+            </p>
+
+        </div>
+
+        <a href="/assessment">
+            <button class="cta-btn">
+                Take Assessment →
+            </button>
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+{% else %}
+
+<section class="cta-section">
+    <div class="cta-content">
+        <div>
+            <h2>
+                ⚠ Assessment Form Required
+            </h2>
+            <p>
+                Complete the assessment and generate a prediction
+                to view your dashboard insights.
+            </p>
+        </div>
+        <a href="/assessment">
+            <button class="cta-btn">
+                Fill Assessment Form →
+            </button>
+        </a>
+    </div>
+</section>
+
+{% endif %}
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
