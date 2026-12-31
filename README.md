@@ -16,7 +16,7 @@ The system combines placement prediction with a branch-aware career recommendati
 
 ## 🌐 Live Application
 
-🔗 Live Website: [🚀 Visit↗](https://student-placement-career-recommendation.onrender.com/)
+🔗 Live Website: [🚀 Visit↗](https://ai-based-student-placement-prediction.onrender.com/)
 
 
 
