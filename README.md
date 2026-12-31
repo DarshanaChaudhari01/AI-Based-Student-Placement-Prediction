@@ -1,9 +1,8 @@
-!\[License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)     
-!\[Python](https://img.shields.io/badge/Python-3.14-blue)     
-!\[Tools](https://img.shields.io/badge/Tools-Render,AivenCloudDB-pink)     
-!\[Status](https://img.shields.io/badge/Status-Completed-brightgreen)     
-!\[Live](https://img.shields.io/badge/Live-Website-red)
-
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+![Python](https://img.shields.io/badge/Python-3.14-blue)
+![Tools](https://img.shields.io/badge/Tools-Render%20%7C%20TiDB%20Cloud-pink)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
+![Live](https://img.shields.io/badge/Live-Website-red)
 
 
 # 🎓 AI-Based Student Placement Prediction and Career Recommendation System
