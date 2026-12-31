@@ -19,12 +19,35 @@ app.secret_key = os.getenv("SECRET_KEY")
 
 def get_db_connection():
 
+    required_vars = [
+        "MYSQL_HOST",
+        "MYSQL_PORT",
+        "MYSQL_USER",
+        "MYSQL_PASSWORD",
+        "MYSQL_DATABASE"
+    ]
+
+    missing_vars = [
+        var for var in required_vars
+        if not os.getenv(var)
+    ]
+
+    if missing_vars:
+        raise RuntimeError(
+            "Missing database environment variables: "
+            + ", ".join(missing_vars)
+        )
+
     connection = mysql.connector.connect(
         host=os.getenv("MYSQL_HOST"),
         port=int(os.getenv("MYSQL_PORT")),
         user=os.getenv("MYSQL_USER"),
         password=os.getenv("MYSQL_PASSWORD"),
-        database=os.getenv("MYSQL_DATABASE")
+        database=os.getenv("MYSQL_DATABASE"),
+        ssl_ca="/etc/ssl/certs/ca-certificates.crt",
+        ssl_verify_cert=True,
+        ssl_verify_identity=True,
+        connection_timeout=15
     )
 
     cursor = connection.cursor()
